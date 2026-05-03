@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Flag Football Playbook</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f5;color:#1a1a1a;}
+.pb{padding:12px;max-width:960px;margin:0 auto;}
+.pb-hdr{text-align:center;padding:14px 0 8px;}
+.pb-hdr h1{font-size:22px;font-weight:600;color:#1a1a1a;}
+.pb-hdr p{font-size:13px;color:#666;margin-top:3px;}
+.rule-note{background:#fff;border:1.5px solid #ddd;border-radius:10px;padding:10px 13px;font-size:12px;color:#555;margin-bottom:10px;line-height:1.6;}
+.rule-note strong{color:#1a1a1a;}
+.tabs{display:flex;gap:7px;margin:6px 0 10px;}
+.tab{flex:1;padding:10px 0;font-size:14px;font-weight:500;border:1.5px solid #ccc;border-radius:10px;background:#fff;color:#555;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.tab.on{background:#1a2e1a;color:#fff;border-color:#1a2e1a;}
+.sec-lbl{font-size:10px;font-weight:600;letter-spacing:.08em;color:#999;text-transform:uppercase;margin:10px 0 5px;}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:7px;margin-bottom:10px;}
+.pc{border:1.5px solid #ddd;border-radius:10px;padding:10px 9px;cursor:pointer;background:#fff;-webkit-tap-highlight-color:transparent;}
+.pc.sel{border-color:#c85000;border-width:2px;}
+.pn{font-size:13px;font-weight:600;color:#1a1a1a;}
+.ps{font-size:11px;color:#777;margin-top:2px;line-height:1.4;}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;font-weight:600;margin-top:4px;margin-right:2px;}
+.b-run{background:#e8f5e0;color:#2a6010;}
+.b-pass{background:#e6f1fb;color:#0c447c;}
+.b-trick{background:#faeeda;color:#633806;}
+.b-def{background:#fbeaf0;color:#72243e;}
+.b-xp{background:#ede7f6;color:#4527a0;}
+.darea{border:1.5px solid #ddd;border-radius:14px;background:#fff;padding:12px;margin-top:10px;}
+.dtop{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:7px;gap:10px;}
+.dtitle{font-size:18px;font-weight:600;color:#1a1a1a;}
+.ddesc{font-size:12px;color:#666;line-height:1.5;margin-top:2px;max-width:460px;}
+.step-nav{display:flex;gap:6px;align-items:center;flex-shrink:0;}
+.snbtn{padding:7px 15px;font-size:14px;font-weight:600;border:1.5px solid #ccc;border-radius:8px;background:#f5f5f5;color:#555;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.snbtn.on{background:#1a2e1a;color:#fff;border-color:#1a2e1a;}
+.step-label{font-size:11px;color:#999;text-align:center;margin-bottom:6px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;}
+.dsvg{width:100%;border-radius:8px;display:block;}
+.leg{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;}
+.li{display:flex;align-items:center;gap:5px;font-size:11px;color:#666;}
+.ld{width:13px;height:13px;border-radius:50%;flex-shrink:0;}
+.cnote{margin-top:9px;background:#fdf6f2;border-radius:8px;padding:9px 11px;font-size:12px;color:#555;border-left:3px solid #c85000;line-height:1.5;}
+.cnote strong{color:#1a1a1a;font-weight:600;}
+/* iPad landscape optimization */
+@media (min-width:768px){
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));}
+  .dtitle{font-size:20px;}
+  .ddesc{font-size:13px;}
+  .cnote{font-size:13px;}
+}
+</style>
+</head>
+<body>
+<div class="pb">
+<div class="pb-hdr">
+  <h1>🏈 Flag Football Playbook</h1>
+  <p>i9 Sports · Junior 5v5 · Ages 8–10</p>
+</div>
+<div class="rule-note">
+  <strong>Key rules:</strong> QB cannot run directly — ball must touch another player first. No-Run Zone = 5 yds from each end zone and midfield (must pass). Extra point from 5-yd line must be a pass. <strong>Center snaps then becomes active</strong> — runs a route on pass plays, moves to block/seal on run plays.
+</div>
+<div class="tabs">
+  <button class="tab on" onclick="switchTab('off',this)">Offense</button>
+  <button class="tab" onclick="switchTab('trick',this)">Trick Plays</button>
+  <button class="tab" onclick="switchTab('def',this)">Defense</button>
+  <button class="tab" onclick="switchTab('xp',this)">Extra Points</button>
+</div>
+<div id="tab-off"></div>
+<div id="tab-trick" style="display:none"></div>
+<div id="tab-def" style="display:none"></div>
+<div id="tab-xp" style="display:none"></div>
+<div class="darea" id="darea" style="display:none">
+  <div class="dtop">
+    <div><div class="dtitle" id="dtitle"></div><div class="ddesc" id="ddesc"></div></div>
+    <div class="step-nav" id="step-nav"></div>
+  </div>
+  <div class="step-label" id="step-label"></div>
+  <svg id="dsvg" class="dsvg" viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="leg" id="dleg"></div>
+  <div class="cnote" id="cnote"></div>
+</div>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(tag,a){const e=document.createElementNS(NS,tag);if(a)Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));return e;}
+function svgTxt(svg,x,y,s,fill,size,anchor,weight){
+  const t=el('text',{x,y,'text-anchor':anchor||'middle',fill:fill||'#fff','font-size':size||11,'font-weight':weight||'bold'});
+  t.textContent=s;svg.appendChild(t);
+}
+function getDefs(svg){let d=svg.querySelector('defs');if(!d){d=el('defs');svg.insertBefore(d,svg.firstChild);}return d;}
+function arrowHead(svg,id,color){
+  const d=getDefs(svg);if(d.querySelector('#'+id))return;
+  const m=el('marker',{id,markerWidth:7,markerHeight:7,refX:5,refY:3,orient:'auto'});
+  m.appendChild(el('path',{d:'M0,0 L0,6 L7,3 z',fill:color}));d.appendChild(m);
+}
+function arrow(svg,x1,y1,x2,y2,color,dash,width){
+  const id='ah'+color.replace(/[^a-z0-9]/gi,'')+Math.random().toString(36).slice(2,6);
+  arrowHead(svg,id,color);
+  const l=el('line',{x1,y1,x2,y2,stroke:color,'stroke-width':width||2.5,'marker-end':'url(#'+id+')'});
+  if(dash)l.setAttribute('stroke-dasharray','7,5');svg.appendChild(l);
+}
+function qcurve(svg,x1,y1,cx,cy,x2,y2,color,dash,width){
+  const id='ah'+color.replace(/[^a-z0-9]/gi,'')+Math.random().toString(36).slice(2,6);
+  arrowHead(svg,id,color);
+  const p=el('path',{d:`M${x1},${y1} Q${cx},${cy} ${x2},${y2}`,fill:'none',stroke:color,'stroke-width':width||2.5,'marker-end':'url(#'+id+')'});
+  if(dash)p.setAttribute('stroke-dasharray','7,5');svg.appendChild(p);
+}
+function motionArc(svg,x1,y1,x2,y2,color){
+  const c=color||'#f0b429';const id='ahm'+Math.random().toString(36).slice(2,6);arrowHead(svg,id,c);
+  const mx=(x1+x2)/2,my=Math.min(y1,y2)-28;
+  svg.appendChild(el('path',{d:`M${x1},${y1} Q${mx},${my} ${x2},${y2}`,fill:'none',stroke:c,'stroke-width':2.5,'stroke-dasharray':'7,4','marker-end':'url(#'+id+')'}));
+}
+function fakeX(svg,x,y){
+  svg.appendChild(el('line',{x1:x-9,y1:y-9,x2:x+9,y2:y+9,stroke:'#ff4444','stroke-width':3.5}));
+  svg.appendChild(el('line',{x1:x+9,y1:y-9,x2:x-9,y2:y+9,stroke:'#ff4444','stroke-width':3.5}));
+}
+function tag(svg,x,y,s,bg,tc){
+  const w=s.length*6.2+10;
+  svg.appendChild(el('rect',{x:x-w/2,y:y-9,width:w,height:16,'rx':3,fill:bg||'rgba(0,0,0,0.62)'}));
+  svgTxt(svg,x,y+3,s,tc||'#fff',10,'middle','bold');
+}
+const LOS=210,CX=280;
+function field(svg,opts){
+  opts=opts||{};
+  svg.appendChild(el('rect',{x:0,y:0,width:560,height:300,fill:'#2d6a2d'}));
+  if(opts.ez){svg.appendChild(el('rect',{x:0,y:0,width:560,height:45,fill:'#1a4a1a'}));svgTxt(svg,280,30,'END ZONE','#fff',12,'middle','bold');}
+  for(let y=45;y<300;y+=30)svg.appendChild(el('line',{x1:0,y1:y,x2:560,y2:y,stroke:'#fff','stroke-width':0.3,opacity:0.15}));
+  for(let x=0;x<560;x+=40)svg.appendChild(el('line',{x1:x,y1:0,x2:x,y2:300,stroke:'#fff','stroke-width':0.3,opacity:0.15}));
+  if(opts.nrz){svg.appendChild(el('rect',{x:0,y:45,width:560,height:25,fill:'#cc3300',opacity:0.22}));svgTxt(svg,280,60,'NO-RUN ZONE','#ffccaa',9,'middle','bold');}
+  svg.appendChild(el('line',{x1:0,y1:LOS,x2:560,y2:LOS,stroke:'#fff','stroke-width':2,'stroke-dasharray':'9,6',opacity:0.85}));
+  svgTxt(svg,6,LOS-4,'LOS','#ffffffaa',8,'start','normal');
+  svg.appendChild(el('line',{x1:0,y1:126,x2:560,y2:126,stroke:'#ffd54f','stroke-width':1.2,'stroke-dasharray':'5,5',opacity:0.6}));
+  svgTxt(svg,6,122,'rush line','#ffd54faa',8,'start','normal');
+}
+function plyr(svg,x,y,fill,stroke,lbl){
+  svg.appendChild(el('circle',{cx:x,cy:y,r:16,fill,stroke,'stroke-width':2.5}));svgTxt(svg,x,y+5,lbl);
+}
+function defp(svg,x,y,fill,stroke,lbl){
+  svg.appendChild(el('rect',{x:x-15,y:y-15,width:30,height:30,fill,stroke,'stroke-width':2,'rx':4}));svgTxt(svg,x,y+5,lbl);
+}
+const C={r:'#e53935',b:'#1565c0',g:'#2e7d32',o:'#e65100',y:'#f9a825',dr:'#b71c1c',db:'#0d47a1',dg:'#1b5e20',do_:'#bf360c',dy:'#f57f17',def:'#546e7a',defs:'#263238',gold:'#f0b429'};
+function offNoC(svg,opts){
+  opts=opts||{};
+  if(!opts.hideQB)plyr(svg,opts.qbx||CX,opts.qby||248,C.r,C.dr,'QB');
+  if(!opts.hideWR1)plyr(svg,opts.wr1x!==undefined?opts.wr1x:110,LOS,C.b,C.db,'WR1');
+  if(!opts.hideWR2)plyr(svg,opts.wr2x!==undefined?opts.wr2x:450,LOS,C.g,C.dg,'WR2');
+  if(!opts.hideRB)plyr(svg,opts.rbx!==undefined?opts.rbx:350,opts.rby||248,C.o,C.do_,opts.rblbl||'RB');
+}
+function centerWithRoute(svg,routeType,opts){
+  opts=opts||{};const cx=opts.cx||CX;
+  plyr(svg,cx,LOS,C.y,C.dy,'C');
+  if(!routeType||routeType==='none')return;
+  const col=C.y;
+  if(routeType==='flatL'){qcurve(svg,cx,LOS+2,cx-70,LOS+18,cx-135,LOS+28,col,true);}
+  else if(routeType==='flatR'){qcurve(svg,cx,LOS+2,cx+70,LOS+18,cx+135,LOS+28,col,true);}
+  else if(routeType==='flatRWide'){qcurve(svg,cx,LOS+2,cx+80,LOS+20,cx+155,LOS+22,col,true);}
+  else if(routeType==='drag'){qcurve(svg,cx,LOS-2,cx+60,LOS-8,cx+120,LOS-12,col,true);}
+  else if(routeType==='hitch'){arrow(svg,cx,LOS-2,cx,LOS-40,col,true);}
+  else if(routeType==='seam'){arrow(svg,cx,LOS-2,cx,LOS-100,col,true);}
+  else if(routeType==='sealL'){arrow(svg,cx,LOS-2,cx-38,LOS-2,col,false,2);}
+  else if(routeType==='sealR'){arrow(svg,cx,LOS-2,cx+38,LOS-2,col,false,2);}
+  else if(routeType==='leadGap'){arrow(svg,cx,LOS-2,cx,LOS-30,col,false,2);}
+  else if(routeType==='slipR'){qcurve(svg,cx,LOS+2,cx+55,LOS+16,cx+118,LOS+18,col,true);}
+}
+function stdDef(svg,opts){
+  opts=opts||{};
+  defp(svg,opts.cb1x||140,opts.cb1y||185,C.def,C.defs,'D');defp(svg,opts.cb2x||420,opts.cb2y||185,C.def,C.defs,'D');
+  defp(svg,opts.lb1x||230,opts.lb1y||158,C.def,C.defs,'D');defp(svg,opts.lb2x||330,opts.lb2y||158,C.def,C.defs,'D');
+  defp(svg,opts.sx||280,opts.sy||105,C.def,C.defs,'D');
+}
+const LEG_OFF=[{c:C.r,s:C.dr,l:'QB — Red'},{c:C.y,s:C.dy,l:'Center — Yellow (snaps then routes or blocks)'},{c:C.b,s:C.db,l:'WR1 — Blue'},{c:C.g,s:C.dg,l:'WR2 — Green'},{c:C.o,s:C.do_,l:'RB/WR3 — Orange'}];
+const LEG_DEF=[{c:C.r,s:C.dr,l:'CB — Red'},{c:C.b,s:C.db,l:'CB — Blue'},{c:C.g,s:C.dg,l:'LB — Green'},{c:C.o,s:C.do_,l:'Rusher — Orange'},{c:C.y,s:C.dy,l:'Safety — Yellow'}];
+
+const plays=[
+{id:'sweep-l',cat:'off',sub:'run',name:'Sweep Left 🏃',desc:'QB pitches to RB sweeping wide left. Center seals the gap after the snap.',coach:'Center: step left after the snap and plant — you are sealing the inside gap. RB: catch the pitch, get to the sideline, then turn upfield.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:190,rby:248});tag(s,190,268,'RB lines up left',C.gold);}},
+{label:'Step 2 — Snap & Pitch',draw(s){field(s);stdDef(s);centerWithRoute(s,'sealL');offNoC(s,{rbx:190,rby:248});arrow(s,278,246,198,248,C.r,true);tag(s,238,237,'pitch',C.gold);}},
+{label:'Step 3 — RB Sweeps the Edge',draw(s){field(s);stdDef(s);centerWithRoute(s,'sealL');offNoC(s,{rbx:190,rby:248});qcurve(s,190,246,115,240,55,215,C.o);arrow(s,55,215,45,162,C.o);tag(s,40,188,'RB sweep',C.o);arrow(s,110,208,110,168,C.b,true);tag(s,110,156,'WR1 block',C.b);arrow(s,450,208,480,148,C.g,true);}}
+]},
+{id:'sweep-r',cat:'off',sub:'run',name:'Sweep Right 🏃',desc:'QB pitches to RB sweeping wide right. Center seals the gap on the right side.',coach:'Center: step right after the snap and hold the gap. RB: get outside fast then turn upfield. WR2: clear the corner defender.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:370,rby:248});tag(s,370,268,'RB lines up right',C.gold);}},
+{label:'Step 2 — Snap & Pitch',draw(s){field(s);stdDef(s);centerWithRoute(s,'sealR');offNoC(s,{rbx:370,rby:248});arrow(s,282,246,362,248,C.r,true);tag(s,322,237,'pitch',C.gold);}},
+{label:'Step 3 — RB Sweeps the Edge',draw(s){field(s);stdDef(s);centerWithRoute(s,'sealR');offNoC(s,{rbx:370,rby:248});qcurve(s,370,246,442,240,505,215,C.o);arrow(s,505,215,518,162,C.o);tag(s,522,188,'RB sweep',C.o);arrow(s,450,208,450,168,C.g,true);tag(s,450,156,'WR2 block',C.g);arrow(s,110,208,80,148,C.b,true);}}
+]},
+{id:'dive',cat:'off',sub:'run',name:'Belly Dive 🏃',desc:'RB takes a handoff straight up the middle. Center steps left to open the gap.',coach:'Center: snap and step LEFT — open the hole for RB, then seal the defender. RB: hit the gap immediately, no hesitation.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:280,rby:272});tag(s,325,272,'RB behind QB',C.gold);}},
+{label:'Step 2 — Snap & Handoff',draw(s){field(s);stdDef(s);centerWithRoute(s,'sealL');offNoC(s,{rbx:280,rby:272});arrow(s,280,250,280,270,C.r,true);tag(s,314,262,'handoff',C.gold);}},
+{label:'Step 3 — RB Hits the Gap',draw(s){field(s);stdDef(s);centerWithRoute(s,'sealL');offNoC(s,{rbx:280,rby:272});arrow(s,280,270,295,148,C.o);tag(s,312,185,'RB hits gap',C.o);arrow(s,110,208,72,140,C.b,true);arrow(s,450,208,490,140,C.g,true);}}
+]},
+{id:'draw',cat:'off',sub:'run',name:'Draw Play 🏃',desc:'Looks like a pass. Defenders rush. QB hands to RB through the gap. Center leaks to the flat.',coach:'Center: pause 1 second after the snap (looks like pass blocking), then leak to the flat — you are QB\'s safety valve. RB: wait for QB to drop, then take the handoff.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Looks Like a Pass Play',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:280,rby:272});tag(s,280,293,'RB waits',C.gold);}},
+{label:'Step 2 — QB Drops Back, Center Releases',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{rbx:280,rby:272,qby:265});arrow(s,280,263,415,215,C.r,true);tag(s,355,228,'QB looks deep',C.gold);arrow(s,230,160,250,175,C.def,true,1.5);arrow(s,330,160,310,175,C.def,true,1.5);}},
+{label:'Step 3 — Handoff Through the Gap',draw(s){field(s);stdDef(s,{lb1x:215,lb2x:345});centerWithRoute(s,'flatL');offNoC(s,{rbx:280,rby:272,qby:265});arrow(s,280,263,280,272,C.r);tag(s,314,268,'handoff',C.gold);arrow(s,280,272,280,148,C.o);tag(s,308,195,'gap opens!',C.o);}}
+]},
+{id:'pitch-option',cat:'off',sub:'run',name:'Pitch & Run Option 🏃',desc:'QB pitches to RB left. Center releases right as outlet. RB reads: run or flip to WR1.',coach:'Center: release to the RIGHT flat — you are a third option if needed. RB: edge open → run. Defender crashes → flip to WR1.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:190,rby:248});}},
+{label:'Step 2 — Pitch, Center Releases Right',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatR');offNoC(s,{rbx:190,rby:248});arrow(s,278,246,198,248,C.r);tag(s,238,237,'pitch',C.gold);arrow(s,110,208,110,175,C.b);}},
+{label:'Step 3 — Option A (Run) or B (Flip)',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatR');offNoC(s,{rbx:190,rby:248});qcurve(s,190,246,115,240,50,215,C.o);arrow(s,50,215,40,162,C.o);tag(s,35,188,'A: run!',C.o);arrow(s,190,244,110,175,C.o,true);tag(s,142,202,'B: flip to WR1',C.b);arrow(s,110,175,55,168,C.b);tag(s,52,156,'out',C.b);}}
+]},
+{id:'inside-trap',cat:'off',sub:'run',name:'Inside Trap 🏃',desc:'WRs fly deep to pull outside defenders. Center leads RB through the gap.',coach:'Center: two steps straight ahead after the snap — you are clearing the path. RB: follow the Center right through the hole.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:350,rby:248});}},
+{label:'Step 2 — WRs Fly, Defenders Follow',draw(s){field(s);stdDef(s);centerWithRoute(s,'leadGap');offNoC(s,{rbx:350,rby:248});arrow(s,110,208,75,118,C.b);arrow(s,450,208,490,118,C.g);arrow(s,140,187,100,152,C.def,true,1.5);arrow(s,420,187,458,152,C.def,true,1.5);}},
+{label:'Step 3 — RB Follows Center Through Gap',draw(s){field(s);stdDef(s,{cb1x:88,cb1y:145,cb2x:468,cb2y:145});centerWithRoute(s,'leadGap');offNoC(s,{rbx:350,rby:248});arrow(s,280,248,295,185,C.r,true);tag(s,315,238,'handoff',C.gold);arrow(s,295,185,295,148,C.o);tag(s,320,162,'follow C!',C.o);}}
+]},
+{id:'slant',cat:'off',sub:'pass',name:'Quick Slant ✈',desc:'WR1 slants inside after 3 steps. Center releases to right flat as checkdown.',coach:'QB: throw at WR1 immediately when they cut. If covered, dump to Center in the flat. Both are short throws.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:350,rby:248});}},
+{label:'Step 2 — Routes Launch',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatR');offNoC(s,{rbx:350,rby:248});arrow(s,110,208,110,172,C.b);arrow(s,450,208,450,172,C.g,true);qcurve(s,350,246,415,244,495,228,C.o,true);}},
+{label:'Step 3 — WR1 Breaks Inside, QB Throws',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatR');offNoC(s,{rbx:350,rby:248});arrow(s,110,172,210,130,C.b);tag(s,152,143,'slant in',C.b);arrow(s,280,244,204,132,C.r,true);arrow(s,450,208,450,104,C.g,true);qcurve(s,350,246,428,244,508,230,C.o,true);tag(s,468,242,'deep flat',C.o);}}
+]},
+{id:'screen',cat:'off',sub:'pass',name:'Bubble Screen ✈',desc:'WR1 lined up extra wide for a quick catch. Center swings to opposite flat as second outlet.',coach:'Center: release LEFT after the snap — second option if WR1 is covered. QB: WR1 first, one-second throw.',leg:LEG_OFF,steps:[
+{label:'Step 1 — WR1 Lines Up Wider',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{wr1x:60,rbx:350,rby:248});tag(s,60,228,'WR1 wider',C.b);}},
+{label:'Step 2 — Snap & Quick Pass',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{wr1x:60,rbx:350,rby:248});arrow(s,278,246,78,212,C.r,true);tag(s,168,222,'quick pass',C.gold);arrow(s,450,208,472,138,C.g,true);arrow(s,350,246,294,148,C.o,true);}},
+{label:'Step 3 — WR1 Catches & Runs',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{wr1x:60,rbx:350,rby:248});arrow(s,60,208,45,160,C.b);arrow(s,45,160,38,115,C.b);tag(s,28,138,'run!',C.b);arrow(s,450,208,474,118,C.g,true);arrow(s,350,246,294,144,C.o,true);}}
+]},
+{id:'flat-pass',cat:'off',sub:'pass',name:'Flat Pass ✈',desc:'RB swings right flat, Center swings left flat. QB picks the open side.',coach:'QB: two short easy options — right flat (RB) or left flat (Center). Pick whichever has more space. Simplest pass play.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:350,rby:248});}},
+{label:'Step 2 — Both Flats Release',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{rbx:350,rby:248});qcurve(s,350,246,415,248,482,238,C.o);tag(s,420,260,'RB right flat',C.o);arrow(s,110,208,85,128,C.b,true);arrow(s,450,208,450,135,C.g,true);}},
+{label:'Step 3 — QB Throws to Open Flat',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{rbx:350,rby:248});qcurve(s,350,246,415,248,482,238,C.o);arrow(s,280,246,478,237,C.r,true);arrow(s,278,246,146,237,C.r,false,1.5);tag(s,280,228,'QB picks open flat',C.r);arrow(s,110,208,82,122,C.b,true);arrow(s,450,208,450,132,C.g,true);}}
+]},
+{id:'fourcorners',cat:'off',sub:'pass',name:'Four Corners ✈',desc:'WR1 deep left, WR2 deep right, Center flat left, RB flat right. QB reads flats first.',coach:'Center: you are flat LEFT — easiest short throw. QB reads: flat left → flat right → deep left → deep right. Great in the No-Run Zone.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s,{nrz:true});stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:350,rby:248});}},
+{label:'Step 2 — All Four Release',draw(s){field(s,{nrz:true});stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{rbx:350,rby:248});arrow(s,110,208,70,160,C.b);arrow(s,450,208,492,160,C.g);qcurve(s,350,246,428,244,508,228,C.o);tag(s,432,264,'RB flat right',C.o);}},
+{label:'Step 3 — Full Spread, QB Reads Flats First',draw(s){field(s,{nrz:true});stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{rbx:350,rby:248});arrow(s,70,160,48,86,C.b);tag(s,36,106,'deep L',C.b);arrow(s,492,160,510,86,C.g);tag(s,500,106,'deep R',C.g);qcurve(s,350,246,428,244,508,228,C.o);tag(s,510,248,'flat R',C.o);arrow(s,280,246,146,237,C.r,false,2);arrow(s,280,246,506,230,C.r,true,1.5);}}
+]},
+{id:'post',cat:'off',sub:'pass',name:'Post Route 📡',desc:'WR1 runs 4 steps then cuts to the post. Center drags across the middle as a safety valve.',coach:'Center: slow drag across the middle — short option if post is covered. QB: WR1 post first, Center underneath second.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:350,rby:248});}},
+{label:'Step 2 — WR1 Runs Up, Center Drags',draw(s){field(s);stdDef(s);centerWithRoute(s,'drag');offNoC(s,{rbx:350,rby:248});arrow(s,110,208,110,160,C.b);arrow(s,450,208,510,194,C.g,true);}},
+{label:'Step 3 — WR1 Cuts to Post, QB Throws',draw(s){field(s);stdDef(s);centerWithRoute(s,'drag');offNoC(s,{rbx:350,rby:248});arrow(s,110,160,228,105,C.b);tag(s,162,118,'post cut',C.b);arrow(s,280,244,220,108,C.r,true);arrow(s,450,208,515,192,C.g,true);tag(s,508,180,'flat',C.g);arrow(s,350,246,320,205,C.o,true);}}
+]},
+{id:'hitch',cat:'off',sub:'pass',name:'Hitch Route ✈',desc:'WR1 runs 4 steps then stops and turns back to QB. Center swings to flat as second option.',coach:'QB: WR1 stops and turns — throw immediately. Center is in the flat as backup. Both are short easy throws.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:350,rby:248});}},
+{label:'Step 2 — WR1 Stops, Center Swings',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{rbx:350,rby:248});arrow(s,110,208,110,165,C.b);tag(s,110,152,'stop & turn!',C.b);arrow(s,450,208,490,148,C.g,true);}},
+{label:'Step 3 — WR1 Turns, QB Throws',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{rbx:350,rby:248});arrow(s,110,165,110,185,C.b);tag(s,88,178,'turns back',C.b);arrow(s,280,244,118,182,C.r,true);tag(s,198,202,'short throw',C.r);arrow(s,450,208,492,145,C.g,true);qcurve(s,350,246,428,244,508,230,C.o,true);tag(s,470,242,'flat',C.o);}}
+]},
+{id:'crossing',cat:'off',sub:'pass',name:'Crossing Routes ✈',desc:'WR1 and WR2 cross in opposite directions. Center runs a short hitch in the middle.',coach:'Center: 3 steps straight then stop and turn — you are the middle option. QB reads WR1 first, WR2 second, Center third.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:280,rby:272});}},
+{label:'Step 2 — Routes Head Toward Middle',draw(s){field(s);stdDef(s);centerWithRoute(s,'hitch');offNoC(s,{rbx:280,rby:272});arrow(s,110,208,110,178,C.b);arrow(s,450,208,450,162,C.g);}},
+{label:'Step 3 — WRs Cross, Center Stops',draw(s){field(s);stdDef(s);centerWithRoute(s,'hitch');offNoC(s,{rbx:280,rby:272});qcurve(s,110,178,255,175,400,168,C.b);tag(s,262,162,'WR1 crosses right',C.b);qcurve(s,450,162,315,158,172,148,C.g);tag(s,302,138,'WR2 crosses left',C.g);arrow(s,280,244,338,172,C.r,true);arrow(s,280,270,280,195,C.o,true);tag(s,308,212,'RB up mid',C.o);}}
+]},
+{id:'flood',cat:'off',sub:'pass',name:'Flood Right ✈',desc:'WR2, RB, and Center all flood the right side at three depths. Overloads any zone.',coach:'Center: release RIGHT to the flat — you are the third receiver flooding right. Three of you vs. two defenders on that side.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:350,rby:248});}},
+{label:'Step 2 — Three Go Right',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatRWide');offNoC(s,{rbx:350,rby:248});arrow(s,450,208,492,160,C.g);arrow(s,350,246,440,225,C.o,true);arrow(s,110,208,80,120,C.b,true);}},
+{label:'Step 3 — Three Levels Right Side',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatRWide');offNoC(s,{rbx:350,rby:248});arrow(s,492,160,520,108,C.g);tag(s,522,98,'deep',C.g);arrow(s,440,225,512,205,C.o);tag(s,518,195,'medium',C.o);tag(s,448,230,'flat',C.y);arrow(s,110,208,76,114,C.b,true);tag(s,58,102,'clear deep',C.b);arrow(s,280,244,510,110,C.r,true);}}
+]},
+{id:'fake-dive',cat:'trick',name:'Fake Dive, Pass Right 🎭',desc:'QB fakes handoff to RB. Center slips to right flat. QB throws to WR2 on out or Center.',coach:'Center: slip quietly to the right flat — you may be wide open. QB: fake, then WR2 out first, Center flat second.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:280,rby:272});tag(s,325,272,'RB behind QB',C.gold);}},
+{label:'Step 2 — Fake Handoff, Center Slips Out',draw(s){field(s);stdDef(s);centerWithRoute(s,'slipR');offNoC(s,{rbx:280,rby:272});arrow(s,280,250,280,270,C.r,true);fakeX(s,280,270);tag(s,315,270,'FAKE',C.r);arrow(s,280,273,280,198,C.o,true);}},
+{label:'Step 3 — QB Throws Right',draw(s){field(s);stdDef(s);centerWithRoute(s,'slipR');offNoC(s,{rbx:280,rby:272});fakeX(s,280,272);arrow(s,280,272,280,182,C.o,true);tag(s,255,210,'RB decoy',C.o);arrow(s,450,208,450,175,C.g);arrow(s,450,175,515,165,C.g);tag(s,498,154,'out',C.g);arrow(s,282,246,445,178,C.r,true);arrow(s,110,208,82,118,C.b,true);}}
+]},
+{id:'reverse',cat:'trick',name:'Reverse 🎭★',desc:'WR1 motions behind QB. QB fakes right. WR1 takes handoff going left. Center sells the fake direction.',coach:'Center: hard step RIGHT after the snap — sell the fake. Then WR1 goes left. The whole defense flows right.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Blue Motions Behind QB',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:380,rby:248,hideWR1:true});plyr(s,110,LOS,C.b,C.db,'WR1');motionArc(s,110,LOS,278,255,C.gold);tag(s,195,280,'Blue motions behind QB',C.gold);}},
+{label:'Step 2 — QB Fakes Right, Center Sells',draw(s){field(s);stdDef(s);centerWithRoute(s,'sealR');offNoC(s,{rbx:380,rby:248,hideWR1:true});plyr(s,278,265,C.b,C.db,'WR1');arrow(s,283,246,372,240,C.r,true);fakeX(s,372,240);tag(s,396,230,'QB fakes R',C.gold);}},
+{label:'Step 3 — WR1 Takes Handoff, Sweeps Left',draw(s){field(s);stdDef(s);centerWithRoute(s,'sealR');offNoC(s,{rbx:380,rby:248,hideWR1:true});plyr(s,278,265,C.b,C.db,'WR1');fakeX(s,372,240);arrow(s,278,262,200,262,C.b);tag(s,238,252,'handoff',C.gold);qcurve(s,200,260,122,254,55,224,C.b);arrow(s,55,224,42,165,C.b);tag(s,35,192,'Blue runs!',C.b);arrow(s,450,208,478,148,C.g,true);}}
+]},
+{id:'hb-pass',cat:'trick',name:'Halfback Pass 🎭📡',desc:'QB pitches left to RB. Center runs hitch in middle. RB stops and throws to WR1 or Center.',coach:'Center: quick 3-step hitch in the middle — you could be the easiest throw for RB. RB: WR1 first, Center middle as backup.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup (RB Left)',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:190,rby:248});tag(s,190,268,'RB lines up left',C.gold);}},
+{label:'Step 2 — Pitch Left, Center Runs Hitch',draw(s){field(s);stdDef(s);centerWithRoute(s,'hitch');offNoC(s,{rbx:190,rby:248});arrow(s,278,246,198,248,C.r);tag(s,238,237,'pitch',C.gold);arrow(s,110,208,110,170,C.b);qcurve(s,450,208,388,192,282,182,C.g,true);}},
+{label:'Step 3 — RB Stops & Throws',draw(s){field(s);stdDef(s);centerWithRoute(s,'hitch');offNoC(s,{rbx:190,rby:248});qcurve(s,190,246,138,246,88,250,C.o);tag(s,86,268,'RB stops',C.o);arrow(s,88,248,108,178,C.o,true);tag(s,72,208,'RB throws',C.o);arrow(s,110,170,110,148,C.b);tag(s,88,140,'WR1 turn',C.b);qcurve(s,282,182,222,178,162,178,C.g,true);tag(s,205,168,'cross',C.g);}}
+]},
+{id:'fleaflicker',cat:'trick',name:'Flea Flicker 🎭📡',desc:'QB hands to RB. RB flips back. QB throws WR1 slant. Center to flat as safety valve.',coach:'Center: release to the LEFT flat — easy completion if WR1 is covered. Three steps: handoff, flip, throw.',leg:LEG_OFF,steps:[
+{label:'Step 1 — QB Hands to RB',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{rbx:360,rby:248});arrow(s,282,246,354,248,C.r);tag(s,318,238,'1. handoff',C.gold);arrow(s,110,208,110,172,C.b,true);}},
+{label:'Step 2 — RB Flips Back to QB',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{rbx:360,rby:248});arrow(s,362,246,408,242,C.o);arrow(s,408,240,285,246,C.o,true);tag(s,348,234,'2. flip back!',C.gold);}},
+{label:'Step 3 — QB Throws to WR1 Slant',draw(s){field(s);stdDef(s);centerWithRoute(s,'flatL');offNoC(s,{rbx:360,rby:248});arrow(s,280,244,205,128,C.r,true);tag(s,228,170,'3. throw!',C.r);arrow(s,110,172,210,118,C.b);tag(s,152,130,'WR1 slant',C.b);qcurve(s,450,208,388,190,285,178,C.g,true);tag(s,348,180,'cross',C.g);}}
+]},
+{id:'fake-screen-deep',cat:'trick',name:'Fake Screen, Go Deep 🎭📡',desc:'WR1 in screen position. QB pump fakes short. Center runs deep up the seam — surprise target.',coach:'Center: YOU go deep this time — straight up the seam after the snap. Everyone watches WR1. You will be wide open.',leg:LEG_OFF,steps:[
+{label:'Step 1 — WR1 Wider (Screen Look)',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{wr1x:60,rbx:350,rby:248});tag(s,60,228,'screen look',C.b);}},
+{label:'Step 2 — Pump Fake, Center Goes Deep',draw(s){field(s);stdDef(s,{cb1x:105,cb1y:198});centerWithRoute(s,'seam');offNoC(s,{wr1x:60,rbx:350,rby:248});arrow(s,278,246,78,210,C.r,true);tag(s,168,222,'pump fake',C.gold);tag(s,105,178,'corner cheats up!','rgba(0,0,0,0.65)');}},
+{label:'Step 3 — Center Open Deep, QB Throws',draw(s){field(s);stdDef(s,{cb1x:105,cb1y:172});centerWithRoute(s,'seam');offNoC(s,{wr1x:60,rbx:350,rby:248});arrow(s,60,208,55,125,C.b,true);tag(s,38,158,'WR1 goes too',C.b);arrow(s,450,208,460,118,C.g,true);arrow(s,280,244,280,118,C.r,true);tag(s,308,165,'C wide open!',C.y);}}
+]},
+{id:'shovel',cat:'trick',name:'Shovel Pass Option 🎭',desc:'QB sprints right. WR2 leaks left. Center leaks right. QB picks: run, shovel to WR2, or shovel to Center.',coach:'Center: leak RIGHT — you are the second shovel option. QB: three choices, decide fast.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:350,rby:248});}},
+{label:'Step 2 — QB Sprints, Green & Center Leak',draw(s){field(s);stdDef(s);centerWithRoute(s,'slipR');offNoC(s,{rbx:350,rby:248});arrow(s,283,247,372,240,C.r,true);tag(s,328,230,'QB sprints R',C.gold);qcurve(s,450,LOS,392,235,308,255,C.g);tag(s,372,268,'Green leaks left',C.g);}},
+{label:'Step 3 — Run, Shovel Green, or Shovel Center',draw(s){field(s);stdDef(s);centerWithRoute(s,'slipR');offNoC(s,{rbx:350,rby:248});qcurve(s,450,LOS,392,235,308,255,C.g);qcurve(s,372,238,452,228,516,198,C.r);tag(s,472,208,'A: QB runs',C.r);arrow(s,370,242,312,254,C.g);tag(s,338,268,'B: shovel Green',C.g);arrow(s,372,240,398,228,C.y,true);tag(s,415,218,'C: shovel Center',C.y);arrow(s,110,208,78,118,C.b,true);}}
+]},
+{id:'end-around-pass',cat:'trick',name:'End Around Pass 🎭📡',desc:'WR1 motions and takes a reverse handoff. Center hitches as WR1\'s checkdown option.',coach:'Center: quick hitch 4 steps ahead — WR1 might need you as a short throw. WR1: look WR2 deep first, Center middle second.',leg:LEG_OFF,steps:[
+{label:'Step 1 — WR1 Motions Across',draw(s){field(s);stdDef(s);centerWithRoute(s,'none');offNoC(s,{rbx:380,rby:248,hideWR1:true});plyr(s,110,LOS,C.b,C.db,'WR1');motionArc(s,110,LOS,278,260,C.gold);tag(s,195,280,'Blue motions across',C.gold);}},
+{label:'Step 2 — WR1 Takes Handoff, Center Hitches',draw(s){field(s);stdDef(s);centerWithRoute(s,'hitch');offNoC(s,{rbx:380,rby:248,hideWR1:true});plyr(s,278,260,C.b,C.db,'WR1');arrow(s,280,252,232,258,C.r);tag(s,255,248,'handoff',C.gold);arrow(s,232,256,350,248,C.b,true);arrow(s,450,208,462,155,C.g);}},
+{label:'Step 3 — WR1 Stops & Throws',draw(s){field(s);stdDef(s);centerWithRoute(s,'hitch');offNoC(s,{rbx:380,rby:248,hideWR1:true});plyr(s,350,245,C.b,C.db,'WR1');tag(s,350,265,'WR1 stops',C.b);arrow(s,354,242,462,152,C.b,true);tag(s,420,185,'WR1 throws deep',C.b);arrow(s,462,152,462,115,C.g);tag(s,480,102,'WR2 open!',C.g);}}
+]},
+{id:'def-zone',cat:'def',name:'2-1-2 Zone 🛡',desc:'Two CBs own short flats. One LB in the middle. Two safeties deep. Everyone owns a zone.',coach:'Tell each kid: you own this patch of grass. Watch the QB\'s eyes. Follow any receiver who enters your zone — but do not leave it.',leg:LEG_DEF,steps:[
+{label:'Step 1 — Lineup & Zones',draw(s){field(s);s.appendChild(el('rect',{x:10,y:80,width:240,height:100,fill:C.b,opacity:0.1,'rx':5}));s.appendChild(el('rect',{x:310,y:80,width:240,height:100,fill:C.r,opacity:0.1,'rx':5}));s.appendChild(el('rect',{x:100,y:80,width:360,height:50,fill:C.y,opacity:0.1,'rx':5}));s.appendChild(el('rect',{x:150,y:140,width:260,height:65,fill:C.g,opacity:0.1,'rx':5}));svgTxt(s,130,145,'FLAT',C.b+'aa',10,'middle','bold');svgTxt(s,430,145,'FLAT',C.r+'aa',10,'middle','bold');svgTxt(s,280,112,'DEEP',C.y+'aa',10,'middle','bold');svgTxt(s,280,184,'MIDDLE',C.g+'aa',10,'middle','bold');defp(s,130,172,C.b,C.db,'CB');defp(s,430,172,C.r,C.dr,'CB');defp(s,280,160,C.g,C.dg,'LB');defp(s,150,102,C.y,C.dy,'S');defp(s,410,102,C.y,C.dy,'S');plyr(s,280,LOS,'#aaa','#888','C');plyr(s,280,248,'#aaa','#888','QB');plyr(s,110,LOS,'#aaa','#888','WR');plyr(s,450,LOS,'#aaa','#888','WR');plyr(s,350,248,'#aaa','#888','RB');}},
+{label:'Step 2 — Receivers Enter Zones',draw(s){field(s);s.appendChild(el('rect',{x:10,y:80,width:240,height:100,fill:C.b,opacity:0.1,'rx':5}));s.appendChild(el('rect',{x:310,y:80,width:240,height:100,fill:C.r,opacity:0.1,'rx':5}));s.appendChild(el('rect',{x:100,y:80,width:360,height:50,fill:C.y,opacity:0.1,'rx':5}));s.appendChild(el('rect',{x:150,y:140,width:260,height:65,fill:C.g,opacity:0.1,'rx':5}));defp(s,130,172,C.b,C.db,'CB');defp(s,430,172,C.r,C.dr,'CB');defp(s,280,160,C.g,C.dg,'LB');defp(s,150,102,C.y,C.dy,'S');defp(s,410,102,C.y,C.dy,'S');plyr(s,280,LOS,'#aaa','#888','C');plyr(s,280,248,'#aaa','#888','QB');arrow(s,110,LOS,110,150,'#aaaaaa',true);arrow(s,450,LOS,450,150,'#aaaaaa',true);arrow(s,350,248,350,188,'#aaaaaa',true);}},
+{label:'Step 3 — Defenders Track Receivers',draw(s){field(s);s.appendChild(el('rect',{x:10,y:80,width:240,height:100,fill:C.b,opacity:0.13,'rx':5}));s.appendChild(el('rect',{x:310,y:80,width:240,height:100,fill:C.r,opacity:0.13,'rx':5}));defp(s,130,150,C.b,C.db,'CB');defp(s,430,150,C.r,C.dr,'CB');defp(s,280,160,C.g,C.dg,'LB');defp(s,150,102,C.y,C.dy,'S');defp(s,410,102,C.y,C.dy,'S');plyr(s,280,LOS,'#aaa','#888','C');plyr(s,280,248,'#aaa','#888','QB');arrow(s,110,LOS,110,154,'#aaaaaa',true);arrow(s,450,LOS,450,154,'#aaaaaa',true);arrow(s,130,174,130,154,C.b,true,1.5);arrow(s,430,174,430,154,C.r,true,1.5);tag(s,280,272,'stay in your zone!','rgba(0,0,0,0.5)');}}
+]},
+{id:'def-man',cat:'def',name:'Man-to-Man 🛡',desc:'Each defender matches one offensive player. Safety stays deep as help coverage.',coach:'Match by wristband color when you can. Safety: do NOT leave deep. CBs: stay between your receiver and the end zone.',leg:LEG_DEF,steps:[
+{label:'Step 1 — Match-Up Assignments',draw(s){field(s);defp(s,110,185,C.b,C.db,'CB');defp(s,450,185,C.r,C.dr,'CB');defp(s,350,215,C.g,C.dg,'LB');defp(s,280,155,C.y,C.dy,'S');defp(s,240,195,C.o,C.do_,'LB');plyr(s,280,LOS,'#aaa','#888','C');plyr(s,280,248,'#aaa','#888','QB');plyr(s,110,LOS,'#aaa','#888','WR');plyr(s,450,LOS,'#aaa','#888','WR');plyr(s,350,248,'#aaa','#888','RB');s.appendChild(el('line',{x1:110,y1:187,x2:110,y2:LOS-2,stroke:C.b,'stroke-width':1.5,'stroke-dasharray':'4,4',opacity:0.7}));s.appendChild(el('line',{x1:450,y1:187,x2:450,y2:LOS-2,stroke:C.r,'stroke-width':1.5,'stroke-dasharray':'4,4',opacity:0.7}));s.appendChild(el('line',{x1:348,y1:215,x2:350,y2:246,stroke:C.g,'stroke-width':1.5,'stroke-dasharray':'4,4',opacity:0.7}));tag(s,280,138,'Safety stays DEEP',C.gold);}},
+{label:'Step 2 — Follow Your Player',draw(s){field(s);defp(s,110,155,C.b,C.db,'CB');defp(s,450,155,C.r,C.dr,'CB');defp(s,350,190,C.g,C.dg,'LB');defp(s,280,138,C.y,C.dy,'S');defp(s,240,195,C.o,C.do_,'LB');plyr(s,280,LOS,'#aaa','#888','C');plyr(s,280,248,'#aaa','#888','QB');arrow(s,110,LOS,110,160,'#aaaaaa',true);arrow(s,450,LOS,450,160,'#aaaaaa',true);arrow(s,350,248,350,195,'#aaaaaa',true);arrow(s,110,157,110,133,C.b,true,1.5);arrow(s,450,157,450,133,C.r,true,1.5);arrow(s,350,188,350,162,C.g,true,1.5);}}
+]},
+{id:'def-blitz',cat:'def',name:'Corner Blitz 🛡★',desc:'Orange rushes QB from the edge after the rush line. CBs shift to cover.',coach:'Orange: wait at the rush line — crossing early is a penalty! CBs: shift when Orange blitzes to cover the open zone.',leg:LEG_DEF,steps:[
+{label:'Step 1 — Pre-Snap Alignment',draw(s){field(s);defp(s,140,185,C.b,C.db,'CB');defp(s,380,185,C.r,C.dr,'CB');defp(s,250,165,C.g,C.dg,'LB');defp(s,280,115,C.y,C.dy,'S');defp(s,505,135,C.o,C.do_,'RB');tag(s,505,118,'waits here',C.gold);plyr(s,280,LOS,'#aaa','#888','C');plyr(s,280,248,'#aaa','#888','QB');plyr(s,110,LOS,'#aaa','#888','WR');plyr(s,450,LOS,'#aaa','#888','WR');plyr(s,350,248,'#aaa','#888','RB');}},
+{label:'Step 2 — Orange Blitzes at Snap',draw(s){field(s);defp(s,140,185,C.b,C.db,'CB');defp(s,380,185,C.r,C.dr,'CB');defp(s,250,165,C.g,C.dg,'LB');defp(s,280,115,C.y,C.dy,'S');defp(s,505,135,C.o,C.do_,'RB');qcurve(s,505,133,462,175,362,215,C.o);arrow(s,362,215,312,248,C.o);tag(s,432,198,'blitz!',C.o);plyr(s,280,LOS,'#aaa','#888','C');plyr(s,280,248,'#aaa','#888','QB');plyr(s,110,LOS,'#aaa','#888','WR');plyr(s,450,LOS,'#aaa','#888','WR');plyr(s,350,248,'#aaa','#888','RB');}},
+{label:'Step 3 — CBs Shift, Orange on QB',draw(s){field(s);defp(s,140,170,C.b,C.db,'CB');defp(s,420,162,C.r,C.dr,'CB');defp(s,250,155,C.g,C.dg,'LB');defp(s,280,108,C.y,C.dy,'S');defp(s,312,245,C.o,C.do_,'RB');tag(s,312,268,'on QB!',C.o);arrow(s,382,183,420,162,C.r,true,1.5);tag(s,402,152,'CB shifts',C.r);plyr(s,280,LOS,'#aaa','#888','C');plyr(s,280,248,'#aaa','#888','QB');plyr(s,110,LOS,'#aaa','#888','WR');plyr(s,450,LOS,'#aaa','#888','WR');plyr(s,350,248,'#aaa','#888','RB');}}
+]},
+{id:'xp-1pt',cat:'xp',name:'1-pt Flat Pass ★',desc:'5-yard line, pass only. RB swings right flat, Center swings left flat. QB picks the open side.',coach:'Center: you are flat LEFT — might be the easier throw! QB: two short options, pick the one with more space.',leg:LEG_OFF,steps:[
+{label:'Step 1 — Lineup (5-yd line)',draw(s){field(s,{ez:true});stdDef(s,{cb1y:188,cb2y:188,lb1y:162,lb2y:162,sy:112});centerWithRoute(s,'none');offNoC(s,{rbx:350,rby:248});}},
+{label:'Step 2 — Both Flats Release',draw(s){field(s,{ez:true});stdDef(s,{cb1y:188,cb2y:188,lb1y:162,lb2y:162,sy:112});centerWithRoute(s,'flatL');offNoC(s,{rbx:350,rby:248});qcurve(s,350,246,415,246,482,236,C.o);tag(s,420,260,'RB right flat',C.o);arrow(s,110,208,85,135,C.b,true);arrow(s,450,208,450,130,C.g,true);}},
+{label:'Step 3 — QB Throws to Open Flat',draw(s){field(s,{ez:true});stdDef(s,{cb1y:188,cb2y:188,lb1y:162,lb2y:162,sy:112});centerWithRoute(s,'flatL');offNoC(s,{rbx:350,rby:248});qcurve(s,350,246,415,246,482,236,C.o);arrow(s,280,246,478,237,C.r,true);arrow(s,278,246,146,237,C.r,false,1.5);tag(s,280,228,'QB picks open flat',C.r);arrow(s,110,208,82,128,C.b,true);arrow(s,450,208,450,128,C.g,true);}}
+]},
+{id:'xp-2pt',cat:'xp',name:'2-pt Flea Flicker ★★',desc:'12-yard line. Handoff → flip back → QB throws WR1 slant. Center to flat as safety valve.',coach:'Center: left flat — easy completion if WR1 is covered. QB: WR1 slant first, Center flat second.',leg:LEG_OFF,steps:[
+{label:'Step 1 — QB Hands to RB',draw(s){field(s,{ez:true});stdDef(s,{cb1y:185,cb2y:185,lb1y:158,lb2y:158,sy:108});centerWithRoute(s,'flatL');offNoC(s,{rbx:360,rby:255});arrow(s,282,250,354,255,C.r);tag(s,318,244,'1. handoff',C.gold);arrow(s,110,208,110,172,C.b,true);}},
+{label:'Step 2 — RB Flips Back to QB',draw(s){field(s,{ez:true});stdDef(s,{cb1y:185,cb2y:185,lb1y:158,lb2y:158,sy:108});centerWithRoute(s,'flatL');offNoC(s,{rbx:360,rby:255});arrow(s,362,253,410,248,C.o);arrow(s,410,246,285,252,C.o,true);tag(s,350,238,'2. flip back!',C.gold);}},
+{label:'Step 3 — QB Throws to WR1 or Center',draw(s){field(s,{ez:true});stdDef(s,{cb1y:185,cb2y:185,lb1y:158,lb2y:158,sy:108});centerWithRoute(s,'flatL');offNoC(s,{rbx:360,rby:255});arrow(s,280,248,205,120,C.r,true);tag(s,228,172,'3. throw!',C.r);arrow(s,110,172,210,118,C.b);tag(s,152,130,'WR1 slant',C.b);qcurve(s,450,208,388,190,285,178,C.g,true);tag(s,348,180,'cross',C.g);}}
+]},
+];
+
+function showStep(playId,stepIdx){
+  const p=plays.find(x=>x.id===playId);if(!p)return;
+  const svg=document.getElementById('dsvg');svg.innerHTML='';
+  p.steps[stepIdx].draw(svg);
+  document.getElementById('step-label').textContent=p.steps[stepIdx].label;
+  const nav=document.getElementById('step-nav');nav.innerHTML='';
+  p.steps.forEach((_,i)=>{
+    const b=document.createElement('button');b.className='snbtn'+(i===stepIdx?' on':'');
+    b.textContent=i+1;b.onclick=()=>showStep(playId,i);nav.appendChild(b);
+  });
+}
+function showPlay(id){
+  const p=plays.find(x=>x.id===id);if(!p)return;
+  document.querySelectorAll('.pc').forEach(c=>c.classList.remove('sel'));
+  const card=document.getElementById('pc-'+id);
+  if(card){card.classList.add('sel');card.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  document.getElementById('darea').style.display='block';
+  document.getElementById('dtitle').textContent=p.name;
+  document.getElementById('ddesc').textContent=p.desc;
+  document.getElementById('cnote').innerHTML='<strong>Coach says:</strong> '+p.coach;
+  const leg=document.getElementById('dleg');leg.innerHTML='';
+  (p.leg||[]).forEach(l=>{
+    const d=document.createElement('div');d.className='li';
+    d.innerHTML=`<div class="ld" style="background:${l.c};border:2px solid ${l.s||l.c}"></div>${l.l}`;leg.appendChild(d);
+  });
+  showStep(id,0);
+}
+function buildTab(tabId,cat,secs){
+  const wrap=document.getElementById('tab-'+tabId);
+  secs.forEach(sec=>{
+    const all=plays.filter(p=>p.cat===cat&&(sec.sub?p.sub===sec.sub:true));
+    if(!all.length)return;
+    const lbl=document.createElement('div');lbl.className='sec-lbl';lbl.textContent=sec.label;wrap.appendChild(lbl);
+    const grid=document.createElement('div');grid.className='pgrid';
+    all.forEach(p=>{
+      const card=document.createElement('div');card.className='pc';card.id='pc-'+p.id;
+      let b='';
+      if(p.sub==='run')b+='<span class="badge b-run">run</span>';
+      if(p.sub==='pass')b+='<span class="badge b-pass">pass</span>';
+      if(p.cat==='trick')b+='<span class="badge b-trick">trick</span>';
+      if(p.cat==='def')b+='<span class="badge b-def">defense</span>';
+      if(p.cat==='xp')b+='<span class="badge b-xp">extra point</span>';
+      card.innerHTML=`<div class="pn">${p.name}</div><div class="ps">${p.desc.slice(0,52)}…</div>${b}`;
+      card.onclick=()=>showPlay(p.id);grid.appendChild(card);
+    });
+    wrap.appendChild(grid);
+  });
+}
+buildTab('off','off',[{label:'Running Plays',sub:'run'},{label:'Passing Plays',sub:'pass'}]);
+buildTab('trick','trick',[{label:'Trick Plays & Fakes',sub:null}]);
+buildTab('def','def',[{label:'Defensive Formations',sub:null}]);
+buildTab('xp','xp',[{label:'Extra Points',sub:null}]);
+function switchTab(tab,btn){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  ['off','trick','def','xp'].forEach(t=>{document.getElementById('tab-'+t).style.display=t===tab?'':'none';});
+  document.getElementById('darea').style.display='none';
+  document.querySelectorAll('.pc').forEach(c=>c.classList.remove('sel'));
+}
+</script>
+</body>
+</html>
